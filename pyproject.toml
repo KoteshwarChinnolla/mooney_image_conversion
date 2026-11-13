@@ -1,0 +1,30 @@
+[project]
+name = "part-1"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "koteshwar-nishwa-org", email = "koteshwarchinnolla.niswa@outlook.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.162.2",
+    "matplotlib>=3.11.2",
+    "numpy>=1.14.0",
+    "opencv-python>=3.4.0.14",
+    "pytest>=9.2.0",
+    "python-multipart>=0.0.33",
+    "requests>=2.34.2",
+    "scikit-image>=0.26.0",
+    "torch>=0.4.1",
+    "torchvision>=0.2.1",
+    "transformers>=5.23.0",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.scripts]
+part-1 = "part_1:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
