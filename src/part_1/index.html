@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mooney Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#E6E9EE;--card:#F8F9FB;--ink:#14171C;--mute:#5B6370;--line:#CBD0D8;--accent:#2F4BFF;--bad:#C62828;--r:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 'Hanken Grotesk',system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(24px,5vw,64px);align-items:center}
+h1{font:800 clamp(2.5rem,6.2vw,4.8rem)/.98 'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.035em;margin:0 0 20px}
+h1 .l{display:block;overflow:hidden;padding-bottom:.08em}
+h1 .l>span{display:block;transform:translateY(105%);animation:rise 1s cubic-bezier(.2,.8,.2,1) forwards}
+h1 .l:nth-child(2)>span{animation-delay:.18s}
+@keyframes rise{to{transform:none}}
+.lede{max-width:44ch;color:var(--mute);font-size:1.1rem;margin:0 0 24px;opacity:0;animation:fade .8s .7s forwards}
+.links{display:flex;gap:12px;flex-wrap:wrap;opacity:0;animation:fade .8s .85s forwards}
+@keyframes fade{to{opacity:1}}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border:1px solid var(--ink);border-radius:99px;text-decoration:none;font-weight:600;font-size:.92rem;transition:background .2s,color .2s}
+.pill:hover{background:var(--ink);color:#fff}
+.art{aspect-ratio:4/3;border-radius:28px;overflow:hidden;position:relative;background:#fff;filter:contrast(24);isolation:isolate}
+.art .bg{position:absolute;inset:-25%;background:linear-gradient(115deg,#000 0 44%,#fff 44%);filter:blur(34px);animation:sweep 16s ease-in-out infinite alternate}
+.blob{position:absolute;border-radius:50%;filter:blur(26px)}
+.b1{width:38%;aspect-ratio:1;background:#fff;left:10%;top:10%;animation:f1 9s ease-in-out infinite alternate}
+.b2{width:30%;aspect-ratio:1;background:#000;right:12%;bottom:8%;animation:f2 11s ease-in-out infinite alternate}
+.b3{width:16%;aspect-ratio:1;background:#000;left:46%;top:32%;animation:f3 7s ease-in-out infinite alternate}
+.b4{width:22%;aspect-ratio:1;background:#fff;right:8%;top:6%;animation:f2 13s ease-in-out infinite alternate-reverse}
+@keyframes sweep{to{transform:translateX(16%) rotate(7deg)}}
+@keyframes f1{to{transform:translate(90%,60%) scale(1.3)}}
+@keyframes f2{to{transform:translate(-120%,-50%) scale(.7)}}
+@keyframes f3{to{transform:translate(-60%,90%) scale(1.8)}}
+
+/* tabs */
+.tabs{display:inline-flex;margin:48px 0 20px;padding:5px;background:#D7DBE2;border-radius:99px;gap:4px}
+.tabs button{font:inherit;font-weight:600;border:0;background:none;padding:10px 22px;border-radius:99px;cursor:pointer;color:var(--mute);transition:background .25s,color .25s}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+
+/* layout */
+.grid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:24px;align-items:start}
+.stack{display:grid;gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.card h2{font:700 1.25rem/1.2 'Bricolage Grotesque',system-ui,sans-serif;margin:0 0 4px;letter-spacing:-.01em}
+.sub{color:var(--mute);margin:0 0 22px;font-size:.95rem}
+.result{position:sticky;top:20px;min-height:420px}
+label,.lab{display:block;font-weight:600;font-size:.92rem;margin-bottom:8px}
+.field{margin-bottom:20px}
+.field:last-child{margin-bottom:0}
+input[type=text],input[type=number]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);transition:border-color .2s,box-shadow .2s}
+input[type=text]:focus,input[type=number]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,75,255,.18)}
+input:disabled{opacity:.45}
+.hint{font-size:.83rem;color:var(--mute);margin:6px 0 0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+hr{border:0;border-top:1px solid var(--line);margin:24px 0}
+
+/* dropzone */
+.drop{display:grid;place-items:center;text-align:center;gap:6px;min-height:200px;padding:20px;border:2px dashed #A9B0BC;border-radius:14px;background:#fff;cursor:pointer;transition:border-color .2s,background .2s,transform .2s;position:relative;overflow:hidden}
+.drop:hover,.drop.over{border-color:var(--accent);background:#F0F3FF}
+.drop.over{transform:scale(1.01)}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop strong{font-size:1.02rem}
+.drop span{color:var(--mute);font-size:.9rem}
+.drop img{max-width:100%;max-height:220px;border-radius:8px;display:none}
+.drop.has img{display:block}
+.drop.has .msg{display:none}
+.fileinfo{margin-top:10px;font-size:.88rem;color:var(--mute);min-height:1.4em}
+
+/* switch + range + segmented */
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.sw .lab{margin:0}
+.switch{position:relative;width:46px;height:26px;flex:none}
+.switch input{position:absolute;inset:0;opacity:0;cursor:pointer;margin:0}
+.switch i{position:absolute;inset:0;background:#B7BDC8;border-radius:99px;transition:background .25s;pointer-events:none}
+.switch i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.switch input:checked+i{background:var(--ink)}
+.switch input:checked+i::after{transform:translateX(20px)}
+.switch input:focus-visible+i{outline:3px solid var(--accent);outline-offset:2px}
+.rhead{display:flex;justify-content:space-between;align-items:baseline}
+.rhead output{font-weight:700;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--ink);margin:4px 0 0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;background:#E3E6EC;border-radius:12px}
+.seg label{margin:0;text-align:center;padding:9px 6px;border-radius:8px;cursor:pointer;font-weight:600;font-size:.9rem;color:var(--mute);transition:background .2s,color .2s}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label:has(input:checked){background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.seg label:has(input:focus-visible){outline:3px solid var(--accent)}
+
+/* button */
+.go{width:100%;margin-top:26px;padding:16px;border:0;border-radius:14px;background:var(--ink);color:#fff;font:700 1.02rem 'Hanken Grotesk',sans-serif;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:10px;transition:background .2s,transform .15s}
+.go:hover:not(:disabled){background:var(--accent)}
+.go:active:not(:disabled){transform:scale(.99)}
+.go:disabled{opacity:.6;cursor:progress}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:sp .7s linear infinite;display:none}
+.go.busy .spin{display:block}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* result */
+.empty{display:grid;place-items:center;text-align:center;min-height:340px;color:var(--mute);gap:14px}
+.empty .mini{width:84px;height:84px;border-radius:50%;background:conic-gradient(#14171C 0 50%,#fff 50%);border:2px solid var(--ink)}
+.empty p{margin:0;max-width:30ch}
+.skeleton{min-height:340px;border-radius:14px;background:linear-gradient(100deg,#e3e6ec 30%,#f3f5f8 50%,#e3e6ec 70%) 0 0/300% 100%;animation:sh 1.2s linear infinite}
+@keyframes sh{to{background-position:-300% 0}}
+.compare{position:relative;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);user-select:none;animation:pop .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.compare img{display:block;width:100%;height:100%;object-fit:fill;position:absolute;inset:0}
+.compare .top{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.compare .bar{position:absolute;top:0;bottom:0;left:var(--pos);width:3px;margin-left:-1.5px;background:var(--accent);pointer-events:none}
+.compare .bar::after{content:"\2194";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:1.1rem}
+.compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.tag{position:absolute;bottom:12px;padding:4px 10px;border-radius:99px;background:rgba(20,23,28,.85);color:#fff;font-size:.8rem;font-weight:600;pointer-events:none}
+.tag.l{left:12px}.tag.r{right:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.chip{padding:6px 12px;border-radius:99px;background:#E6E9EE;font-size:.85rem}
+.chip b{font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{font:600 .92rem 'Hanken Grotesk',sans-serif;padding:10px 16px;border-radius:12px;border:1px solid var(--ink);background:none;color:var(--ink);text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.btn:hover{background:var(--ink);color:#fff}
+.btn.fill{background:var(--ink);color:#fff}
+.btn.fill:hover{background:var(--accent);border-color:var(--accent)}
+.path{margin:14px 0 0;font:.82rem ui-monospace,Menlo,Consolas,monospace;color:var(--mute);word-break:break-all}
+
+/* batch */
+.sum{display:flex;align-items:baseline;gap:10px;margin-bottom:16px}
+.sum b{font:800 2.6rem/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.thumb{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;text-decoration:none;display:block;animation:pop .5s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(var(--i)*45ms)}
+.thumb img,.thumb .ph{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#eee}
+.thumb .ph{display:grid;place-items:center;text-align:center;padding:10px;font-size:.8rem;color:var(--mute)}
+.thumb div.n{padding:8px 10px;font-size:.82rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.errs{margin-top:20px;padding:14px 16px;border-radius:12px;background:#FBEAEA;color:#7B1D1D;font-size:.9rem}
+.errs ul{margin:6px 0 0;padding-left:18px}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140%);max-width:min(520px,92vw);padding:14px 20px;border-radius:14px;background:var(--bad);color:#fff;font-weight:600;box-shadow:0 12px 32px rgba(0,0,0,.25);transition:transform .4s cubic-bezier(.2,.9,.3,1.2);z-index:9}
+.toast.show{transform:translate(-50%,0)}
+footer{margin-top:40px;color:var(--mute);font-size:.88rem}
+[hidden]{display:none!important}
+
+@media(max-width:900px){.hero,.grid{grid-template-columns:1fr}.result{position:static}.art{order:-1;aspect-ratio:16/9}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}h1 .l>span{transform:none}.lede,.links{opacity:1}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <h1><span class="l"><span>Any photo,</span></span><span class="l"><span>in two tones.</span></span></h1>
+    <p class="lede">Blur a photo, find the threshold, and get a black-and-white Mooney image. Upload one file, or point to a folder and convert them all.</p>
+    <div class="links">
+      <a class="pill" href="/docs" target="_blank" rel="noopener">API docs</a>
+      <a class="pill" href="/redoc" target="_blank" rel="noopener">ReDoc</a>
+    </div>
+  </div>
+  <div class="art" aria-hidden="true"><div class="bg"></div><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div></div>
+</header>
+
+<div class="tabs" role="tablist" aria-label="Mode">
+  <button role="tab" id="tab-single" aria-selected="true">Single image</button>
+  <button role="tab" id="tab-batch" aria-selected="false">Folder batch</button>
+</div>
+
+<main class="grid">
+  <div class="stack">
+    <section class="card" id="in-single">
+      <h2>Upload an image</h2>
+      <p class="sub">PNG, JPG, BMP, GIF, TIFF or WebP.</p>
+      <div class="drop" id="drop">
+        <input type="file" id="file" accept="image/*" aria-label="Choose an image">
+        <div class="msg"><strong>Drop an image here</strong><br><span>or click to browse</span></div>
+        <img id="preview" alt="Selected image preview">
+      </div>
+      <div class="fileinfo" id="fileinfo"></div>
+    </section>
+
+    <section class="card" id="in-batch" hidden>
+      <h2>Choose a folder</h2>
+      <p class="sub">Every supported image in the folder is converted.</p>
+      <div class="field">
+        <label for="folder">Folder path on the server</label>
+        <input type="text" id="folder" placeholder="C:\photos\faces  or  /home/me/photos" autocomplete="off" spellcheck="false">
+        <p class="hint">The path is read by the machine running FastAPI, not by your browser.</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Settings</h2>
+      <p class="sub">Defaults match the API.</p>
+
+      <div class="sw"><span class="lab" id="rl">Resize before converting</span>
+        <span class="switch"><input type="checkbox" id="resize" aria-labelledby="rl"><i></i></span></div>
+      <div class="row field">
+        <div><label for="w">Width (px)</label><input type="number" id="w" value="400" min="1" disabled></div>
+        <div><label for="h">Height (px)</label><input type="number" id="h" value="400" min="1" disabled></div>
+      </div>
+
+      <div class="field">
+        <div class="rhead"><label for="sigma">Smoothing</label><output id="sigv" for="sigma">6</output></div>
+        <input type="range" id="sigma" min="0.5" max="30" step="0.5" value="6">
+        <p class="hint">Higher values blur more detail away, so shapes get bolder.</p>
+      </div>
+
+      <div class="field">
+        <span class="lab">Threshold method</span>
+        <div class="seg" role="radiogroup" aria-label="Threshold method">
+          <label><input type="radio" name="tm" value="global_otsu" checked>Global Otsu</label>
+          <label><input type="radio" name="tm" value="local_otsu">Local Otsu</label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="outdir">Output folder <span style="font-weight:400;color:var(--mute)">(optional)</span></label>
+        <input type="text" id="outdir" placeholder="Leave empty to use the default mooney folder" autocomplete="off" spellcheck="false">
+        <p class="hint">Previews only load from the default folder.</p>
+      </div>
+
+      <button class="go" id="go"><span class="spin"></span><span id="golabel">Create Mooney image</span></button>
+    </section>
+  </div>
+
+  <section class="card result" aria-live="polite" id="result">
+    <div class="empty"><div class="mini"></div><p>Your Mooney image will appear here.</p></div>
+  </section>
+</main>
+
+<footer>Served by FastAPI. Results are saved as <code>name_m.png</code>.</footer>
+</div>
+<div class="toast" id="toast" role="alert"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+let mode = 'single', file = null, origURL = null;
+
+/* tabs */
+function setMode(m){
+  mode = m;
+  $('#tab-single').setAttribute('aria-selected', m==='single');
+  $('#tab-batch').setAttribute('aria-selected', m==='batch');
+  $('#in-single').hidden = m!=='single';
+  $('#in-batch').hidden = m!=='batch';
+  $('#golabel').textContent = m==='single' ? 'Create Mooney image' : 'Process folder';
+  empty();
+}
+$('#tab-single').onclick = () => setMode('single');
+$('#tab-batch').onclick = () => setMode('batch');
+
+/* settings */
+$('#resize').onchange = e => { $('#w').disabled = $('#h').disabled = !e.target.checked; };
+$('#sigma').oninput = e => { $('#sigv').textContent = e.target.value; };
+
+/* dropzone */
+const drop = $('#drop');
+function pick(f){
+  if(!f) return;
+  if(!f.type.startsWith('image/')){ toast('That file is not an image. Choose a PNG, JPG, BMP, GIF, TIFF or WebP file.'); return; }
+  file = f;
+  if(origURL) URL.revokeObjectURL(origURL);
+  origURL = URL.createObjectURL(f);
+  $('#preview').src = origURL;
+  drop.classList.add('has');
+  $('#fileinfo').textContent = `${f.name} · ${(f.size/1024).toFixed(f.size>1048576?0:1)} KB`;
+}
+$('#file').onchange = e => pick(e.target.files[0]);
+['dragenter','dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave','drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => pick(e.dataTransfer.files[0]));
+
+/* helpers */
+let tt;
+function toast(msg){
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(tt); tt = setTimeout(() => t.classList.remove('show'), 6000);
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function empty(){
+  $('#result').innerHTML = `<div class="empty"><div class="mini"></div><p>${mode==='single'?'Your Mooney image will appear here.':'Converted images will appear here.'}</p></div>`;
+}
+function params(fd){
+  fd.append('resize', $('#resize').checked);
+  fd.append('image_width', $('#w').value || 400);
+  fd.append('image_height', $('#h').value || 400);
+  fd.append('smooth_sigma', $('#sigma').value);
+  fd.append('threshold_method', document.querySelector('input[name=tm]:checked').value);
+  const o = $('#outdir').value.trim();
+  if(o) fd.append('output_dir', o);
+  return fd;
+}
+async function call(url, fd){
+  let r;
+  try { r = await fetch(url, {method:'POST', body:fd}); }
+  catch { throw new Error('Cannot reach the server. Check that FastAPI is running.'); }
+  let data = null;
+  try { data = await r.json(); } catch {}
+  if(!r.ok){
+    let d = data && data.detail;
+    if(Array.isArray(d)) d = d.map(e => `${(e.loc||[]).slice(1).join('.')}: ${e.msg}`).join('; ');
+    throw new Error(d || `Request failed (${r.status})`);
+  }
+  return data;
+}
+
+/* renderers */
+function chips(r){
+  const th = r.threshold==null ? 'per-region' : r.threshold.toFixed(2);
+  return `<div class="chips">
+    <span class="chip">Threshold <b>${th}</b></span>
+    <span class="chip">Method <b>${r.threshold_method==='global_otsu'?'Global Otsu':'Local Otsu'}</b></span>
+    <span class="chip">Smoothing <b>${r.smooth_sigma}</b></span>
+    <span class="chip">Resized <b>${r.resize?'yes':'no'}</b></span></div>`;
+}
+function renderSingle(r){
+  const url = r.image_url + '?t=' + Date.now();
+  const res = $('#result');
+  res.innerHTML = `<h2>Result</h2><p class="sub">Drag to compare with the original.</p>
+    <div class="compare" id="cmp" style="--pos:50%;aspect-ratio:4/3">
+      <img class="base" id="mimg" alt="Mooney result" src="${url}">
+      <img class="top" alt="Original" src="${origURL}">
+      <span class="bar"></span><span class="tag l">Original</span><span class="tag r">Mooney</span>
+      <input type="range" min="0" max="100" value="50" aria-label="Comparison position">
+    </div>${chips(r)}
+    <div class="actions">
+      <a class="btn fill" href="${url}" download="${esc(r.filename)}">Download PNG</a>
+      <a class="btn" href="${url}" target="_blank" rel="noopener">Open full size</a>
+    </div>
+    <p class="path">${esc(r.path)}</p>`;
+  const cmp = $('#cmp');
+  $('#cmp input').oninput = e => cmp.style.setProperty('--pos', e.target.value + '%');
+  $('#mimg').onload = e => { cmp.style.aspectRatio = e.target.naturalWidth + '/' + e.target.naturalHeight; };
+  $('#mimg').onerror = () => {
+    cmp.outerHTML = `<div class="errs">Saved, but the preview can't load because the output folder is not the default one.</div>`;
+  };
+}
+function renderBatch(d){
+  const t = Date.now();
+  const thumbs = d.processed.map((r,i) => `
+    <a class="thumb" style="--i:${i}" href="${r.image_url}?t=${t}" target="_blank" rel="noopener">
+      <img loading="lazy" src="${r.image_url}?t=${t}" alt="${esc(r.filename)}" onerror="this.outerHTML='<div class=ph>Saved to a custom folder</div>'">
+      <div class="n" title="${esc(r.filename)}">${esc(r.filename)}</div></a>`).join('');
+  const errs = d.errors.length ? `<div class="errs"><b>${d.errors.length} file${d.errors.length>1?'s':''} skipped</b><ul>${d.errors.map(e=>`<li>${esc(e.filename)}: ${esc(e.error)}</li>`).join('')}</ul></div>` : '';
+  $('#result').innerHTML = `<h2>Batch result</h2><p class="path" style="margin:0 0 16px">${esc(d.folder_path)}</p>
+    <div class="sum"><b>${d.processed_count}</b><span>image${d.processed_count===1?'':'s'} converted</span></div>
+    ${d.processed.length ? chips(d.processed[0]) : ''}<div class="thumbs">${thumbs}</div>${errs}`;
+}
+
+/* submit */
+$('#go').onclick = async () => {
+  const btn = $('#go');
+  let url, fd = new FormData();
+  if(mode === 'single'){
+    if(!file){ toast('Choose an image first.'); return; }
+    fd.append('image', file); url = '/mooney/';
+  } else {
+    const p = $('#folder').value.trim();
+    if(!p){ toast('Enter a folder path first.'); return; }
+    fd.append('folder_path', p); url = '/mooney/batch/';
+  }
+  params(fd);
+  btn.disabled = true; btn.classList.add('busy');
+  $('#result').innerHTML = '<div class="skeleton"></div>';
+  try {
+    const data = await call(url, fd);
+    mode === 'single' ? renderSingle(data) : renderBatch(data);
+  } catch(err){
+    empty(); toast(err.message);
+  } finally {
+    btn.disabled = false; btn.classList.remove('busy');
+  }
+};
+</script>
+</body>
+</html>

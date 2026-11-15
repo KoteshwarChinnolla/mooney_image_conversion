@@ -13,9 +13,11 @@ app = FastAPI()
 MOONEY_DIR = Path(__file__).resolve().parents[2] / "mooney"
 
 
-@app.get("/")
+BASE_DIR = Path(__file__).resolve().parent
+
+@app.get("/", include_in_schema=False)
 def read_root():
-    return {"message": "Hello, World!"}
+    return FileResponse(BASE_DIR / "index.html", media_type="text/html")
 
 
 @app.get("/items/{item_id}")

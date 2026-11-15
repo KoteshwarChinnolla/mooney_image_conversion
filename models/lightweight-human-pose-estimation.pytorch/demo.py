@@ -189,13 +189,9 @@ def run_demo(net, image_provider, height_size, cpu, track, smooth):
         for pose in current_poses:
             pose.draw(img)
         img = cv2.addWeighted(orig_img, 0.6, img, 0.4, 0)
-        output_path = os.path.join(
-            output_dir,
-            os.path.basename(image_provider.file_names[image_provider.idx - 1])
-        )
 
-        cv2.imwrite(output_path, img)
-        print("Saved:", output_path)
+
+        
         for pose in current_poses:
             cv2.rectangle(img, (pose.bbox[0], pose.bbox[1]),
                           (pose.bbox[0] + pose.bbox[2], pose.bbox[1] + pose.bbox[3]), (0, 255, 0))
@@ -203,6 +199,13 @@ def run_demo(net, image_provider, height_size, cpu, track, smooth):
                 cv2.putText(img, 'id: {}'.format(pose.id), (pose.bbox[0], pose.bbox[1] - 16),
                             cv2.FONT_HERSHEY_COMPLEX, 0.5, (0, 0, 255))
         cv2.imshow('Lightweight Human Pose Estimation Python Demo', img)
+        output_path = os.path.join(
+            output_dir,
+            os.path.basename(image_provider.file_names[image_provider.idx - 1])
+        )
+        cv2.imwrite(output_path, img)
+        print("Saved:", output_path)
+
         key = cv2.waitKey(delay)
         if key == 27:  # esc
             return
@@ -219,7 +222,7 @@ if __name__ == '__main__':
                        This is just for quick results preview.
                        Please, consider c++ demo for the best performance.''')
     parser.add_argument('--checkpoint-path', type=str, required=True, help='path to the checkpoint')
-    parser.add_argument('--height-size', type=int, default=256, help='network input layer height size')
+    parser.add_argument('--height-size', type=int, default=512, help='network input layer height size')
     parser.add_argument('--video', type=str, default='', help='path to video file or camera id')
     parser.add_argument('--images', nargs='+', default='', help='path to input image(s)')
     parser.add_argument('--cpu', action='store_true', help='run network inference on cpu')
@@ -233,7 +236,6 @@ if __name__ == '__main__':
     net = PoseEstimationWithMobileNet()
     checkpoint = torch.load(args.checkpoint_path, map_location='cpu')
     load_state(net, checkpoint)
-
     frame_provider = ImageReader(args.images)
     if args.video != '':
         frame_provider = VideoReader(args.video)
